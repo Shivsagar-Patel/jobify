@@ -12,6 +12,7 @@ import Message from './models/Message.js';
 import { requireAuth } from './middleware/authMiddleware.js';
 import { isAuthorizedUsername, peerUsername } from './utils/authorization.js';
 
+
 export const app = express();
 let socketServer;
 export function setSocketServer(io) { socketServer = io; }
