@@ -1,0 +1,8 @@
+.message-row{display:flex;align-items:center;gap:6px;max-width:100%}
+.message-row.mine{justify-content:flex-end}
+.icon-btn{width:34px;height:34px;display:inline-grid;place-items:center;border:0;border-radius:9px;background:transparent;color:#738096;flex:none}
+.icon-btn:hover{background:#fff0f0;color:#b73943}
+.message-delete{opacity:.55}
+.message-delete:hover{opacity:1}
+.chat-header .icon-btn{margin-left:auto}
+@media(max-width:560px){.message-delete{opacity:.85}.message-row{gap:3px}}
