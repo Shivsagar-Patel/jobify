@@ -16,7 +16,7 @@ import { isAuthorizedUsername, peerUsername } from './utils/authorization.js';
 export const app = express();
 let socketServer;
 export function setSocketServer(io) { socketServer = io; }
-const allowedOrigins = (process.env.FRONTEND_URL || 'http://localhost:3000').split(',').map(v => v.trim());
+const allowedOrigins = [...new Set([...(process.env.FRONTEND_URL || 'http://localhost:3000').split(',').map(v => v.trim()), 'https://frontend-mu-fawn-19.vercel.app'])];
 app.use(helmet());
 app.use(cors({ origin(origin, cb) { if (!origin || allowedOrigins.includes(origin)) cb(null, true); else cb(new Error('Origin not allowed')); }, credentials: true }));
 app.use(compression()); app.use(express.json({ limit: '16kb' })); app.use(cookieParser());
@@ -31,6 +31,7 @@ app.use((req, res, next) => {
   next();
 });
 
+app.get('/', (_req, res) => res.json({ success: true, message: 'Jobify API connected', status: 'ok' }));
 app.get('/api/health', (_req, res) => res.json({ success: true, data: { status: 'ok' } }));
 app.post('/api/auth/login', authLimiter, async (req, res) => {
   const parsed = z.object({ username: z.string().trim().min(1).max(80), password: z.string().min(1).max(200) }).safeParse(req.body);
