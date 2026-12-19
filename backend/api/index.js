@@ -4,6 +4,7 @@ import { connectDatabase } from '../src/config/database.js';
 import User from '../src/models/User.js';
 import Message from '../src/models/Message.js';
 
+
 let initialization;
 
 async function initialize() {
